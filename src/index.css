@@ -47,6 +47,18 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
+.titleFont {
+  font-family: "Bricolage Grotesque";
+}
+
+.textFont {
+  font-family: "Rubik";
+}
+
+button{
+  cursor: pointer;
+}
+
 main::-webkit-scrollbar {
   width: 3px;
 }
@@ -58,6 +70,17 @@ main::-webkit-scrollbar-track {
 
 main::-webkit-scrollbar-thumb {
   background: var(--accent);
+  border-radius: 4px;
+}
+
+.viewTickTar::-webkit-scrollbar {
+  width: 3px;
+}
+.viewTickTar::-webkit-scrollbar-track {
+  width: 3px;
+}
+.viewTickTar::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
   border-radius: 4px;
 }
 

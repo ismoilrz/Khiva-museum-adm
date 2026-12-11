@@ -10,7 +10,7 @@ const cardCls =
   "rounded-2xl border border-[#e0d3c1] bg-white shadow-sm dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:shadow-[inset_0_1px_0_0_rgba(255,215,180,0.12),0_12px_28px_-12px_rgba(0,0,0,0.65)]"
 
 const labelCls =
-  "mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
+  "titleFont mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
 
 const okBorder = "border-[#2b1a0f33] dark:border-[#ffdcbe26]"
 
@@ -18,7 +18,6 @@ const AddGallery = () => {
   const navigate = useNavigate()
   const { showToast } = useToast()
 
-  // [{ id, file, preview }]
   const [items, setItems] = useState([])
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -27,7 +26,6 @@ const AddGallery = () => {
   const itemsRef = useRef([])
   itemsRef.current = items
 
-  // sahifadan chiqqanda barcha preview urllarni tozalash
   useEffect(() => {
     return () => itemsRef.current.forEach((it) => URL.revokeObjectURL(it.preview))
   }, [])
@@ -67,7 +65,7 @@ const AddGallery = () => {
 
   const handleInputChange = (e) => {
     addFiles(e.target.files)
-    e.target.value = "" // bir xil rasmni qayta tanlash mumkin bo'lsin
+    e.target.value = "" 
   }
 
   const handleDrop = (e) => {
@@ -109,10 +107,8 @@ const AddGallery = () => {
     setLoading(true)
 
     try {
-      // 1) rasmlarni upload qilish
       const urls = await Promise.all(items.map((it) => uploadOne(it.file)))
 
-      // 2) galereyaga qo'shish (isGallery = true ni backend o'zi qo'yadi)
       await Api.post("/admin/gallery", {
         images: urls.map((url) => ({ url })),
       })
@@ -135,12 +131,12 @@ const AddGallery = () => {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+        <p className="textFont flex items-center gap-2 text-sm text-[var(--muted)]">
           <span className="text-[var(--accent)]">❖</span> Galereyaga rasm qo'shish
         </p>
         <Link
           to={"/gallery"}
-          className="flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
+          className="titleFont flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
         >
           <ArrowLeft size={16} /> Orqaga
         </Link>
@@ -155,7 +151,7 @@ const AddGallery = () => {
           <div className="flex items-center justify-between">
             <span className={`${labelCls} !mb-0`}>Rasm qo'shish</span>
             <span
-              className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+              className={`textFont rounded-lg px-2.5 py-1 text-xs font-bold ${
                 isFull
                   ? "bg-[#f5a524]/20 text-[#c47f0a]"
                   : "bg-[#e2580f1a] text-[var(--accent)]"
@@ -172,7 +168,7 @@ const AddGallery = () => {
                 className={`group relative aspect-square overflow-hidden rounded-xl border ${okBorder}`}
               >
                 <img src={it.preview} alt={it.file.name} className="h-full w-full object-cover" />
-                <span className="absolute left-2 top-2 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="textFont absolute left-2 top-2 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-bold text-white">
                   {i + 1}
                 </span>
                 <button
@@ -207,7 +203,7 @@ const AddGallery = () => {
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e2580f1a] text-[var(--accent)]">
                 <ImagePlus size={22} />
               </div>
-              <p className="px-2 text-xs font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
+              <p className="textFont px-2 text-xs font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
                 {isFull ? "Limit to'ldi" : "Rasm tanlang"}
               </p>
               <input
@@ -221,7 +217,7 @@ const AddGallery = () => {
             </label>
           </div>
 
-          <p className="text-xs text-[#8a6e58] dark:text-[#b09c8a]">
+          <p className="textFont text-xs text-[#8a6e58] dark:text-[#b09c8a]">
             PNG, JPG yoki WEBP. Bir vaqtning o'zida {MAX_IMAGES} tagacha rasm qo'shish mumkin.
           </p>
         </div>
@@ -229,13 +225,13 @@ const AddGallery = () => {
         <div className="flex flex-col gap-5 xl:sticky xl:top-0">
           <div className={`${cardCls} flex flex-col gap-3 p-5`}>
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold uppercase text-[#2b1a0f] dark:text-[#f7ece0]">
+              <span className="titleFont font-bold uppercase text-[#2b1a0f] dark:text-[#f7ece0]">
                 Tanlangan
               </span>
               <span
-                className={
+                className={`textFont ${
                   empty ? "text-[#e5484d]" : "text-[#8a6e58] dark:text-[#b09c8a]"
-                }
+                }`}
               >
                 {items.length === 0 ? "Rasm tanlanmagan" : `${items.length} ta rasm`}
               </span>
@@ -246,13 +242,13 @@ const AddGallery = () => {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-3 text-sm font-semibold text-white shadow-[0_8px_1px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition duration-200 hover:-translate-y-0.5 disabled:opacity-50"
+              className="titleFont flex items-center justify-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-3 text-sm font-semibold text-white shadow-[0_8px_1px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition duration-200 hover:-translate-y-0.5 disabled:opacity-50"
             >
               <Save size={18} /> {loading ? "Yuklanmoqda..." : "Saqlash"}
             </button>
             <Link
               to={"/gallery"}
-              className="py-2 w-full bg-[var(--hover)] font-medium hover:text-white hover:dark:text-[#000] duration-200 hover:bg-[var(--sand)] rounded-xl text-center"
+              className="titleFont py-2 w-full bg-[var(--hover)] font-medium hover:text-white hover:dark:text-[#000] duration-200 hover:bg-[var(--sand)] rounded-xl text-center"
             >
               Bekor qilish
             </Link>

@@ -39,7 +39,7 @@ const iconBtn =
   "flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#e0d3c1] bg-white dark:border-[#e59a5c]/20 dark:bg-[#221b16] transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent hover:text-white"
 
 const pageBtn =
-  "flex h-9 min-w-9 items-center justify-center rounded-[10px] border border-[#e0d3c1] bg-[#f7f2eb] px-2 text-sm font-semibold text-[var(--text)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#e0d3c1] disabled:hover:text-[var(--text)] dark:border-[#e59a5c]/20 dark:bg-[#2c221b]"
+  "textFont flex h-9 min-w-9 items-center justify-center rounded-[10px] border border-[#e0d3c1] bg-[#f7f2eb] px-2 text-sm font-semibold text-[var(--text)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#e0d3c1] disabled:hover:text-[var(--text)] dark:border-[#e59a5c]/20 dark:bg-[#2c221b]"
 
 const NOTCH = 14
 const notchMask = (y) =>
@@ -77,8 +77,8 @@ const Info = ({ icon: Icon, label, value }) => (
   <div className="flex min-w-0 items-center gap-3">
     <Icon size={20} className="shrink-0 text-[var(--accent)]" />
     <div className="min-w-0">
-      <p className="text-xs text-[#8a6e58] dark:text-[#b09c8a]">{label}</p>
-      <p className="truncate text-sm font-bold text-[#2b1a0f] dark:text-[#f7ece0]">{value}</p>
+      <p className="textFont text-xs text-[#8a6e58] dark:text-[#b09c8a]">{label}</p>
+      <p className="textFont truncate text-sm font-bold text-[#2b1a0f] dark:text-[#f7ece0]">{value}</p>
     </div>
   </div>
 )
@@ -100,11 +100,11 @@ const TicketCard = ({ ticket, onDelete }) => {
         className="flex flex-1 flex-col gap-5 rounded-t-2xl bg-white px-6 pb-7 pt-6 dark:bg-[#221b16]"
       >
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent)]">
+          <span className="titleFont text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent)]">
             {categoryLabel(t.category)}
           </span>
           <span
-            className={`text-sm font-semibold ${
+            className={`titleFont text-sm font-semibold ${
               t.isActive ? "text-[#2fa564]" : "text-red-400 dark:text-red-400"
             }`}
           >
@@ -113,14 +113,14 @@ const TicketCard = ({ ticket, onDelete }) => {
         </div>
 
         <div>
-          <h3 className="line-clamp-2 min-h-14 text-xl font-bold leading-snug text-[#2b1a0f] dark:text-[#f7ece0]">
+          <h3 className="titleFont line-clamp-2 min-h-14 text-xl font-bold leading-snug text-[#2b1a0f] dark:text-[#f7ece0]">
             {t.title?.uz || "—"}
           </h3>
           <p className="mt-2 flex items-baseline gap-2">
-            <span className="text-4xl font-extrabold leading-none text-[#2b1a0f] dark:text-[#f7ece0]">
+            <span className="titleFont text-5xl font-extrabold leading-none text-[#2b1a0f] dark:text-[#f7ece0]">
               {formatPrice(t.price)}
             </span>
-            <span className="text-sm font-semibold text-[#8a6e58] dark:text-[#b09c8a]">so'm</span>
+            <span className="textFont text-sm font-semibold text-[#8a6e58] dark:text-[#b09c8a]">so'm</span>
           </p>
         </div>
 
@@ -133,21 +133,21 @@ const TicketCard = ({ ticket, onDelete }) => {
 
         {services.length > 0 && (
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]">
+            <p className="titleFont mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]">
               Kiritilgan xizmatlar
             </p>
             <ul className="flex flex-col gap-2.5">
               {shown.map((s, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-sm text-[#2b1a0f] dark:text-[#f7ece0]"
+                  className="textFont flex items-start gap-3 text-sm text-[#2b1a0f] dark:text-[#f7ece0]"
                 >
                   <CircleCheck size={18} className="mt-0.5 shrink-0 text-[#2fa564]" />
                   <span className="line-clamp-2">{s}</span>
                 </li>
               ))}
               {rest > 0 && (
-                <li className="pl-[30px] text-xs font-semibold text-[var(--accent)]">
+                <li className="textFont pl-[30px] text-xs font-semibold text-[var(--accent)]">
                   yana {rest} ta xizmat
                 </li>
               )}
@@ -163,8 +163,8 @@ const TicketCard = ({ ticket, onDelete }) => {
         <span className="absolute left-6 right-6 top-0 border-t-2 border-dashed border-[#e0d3c1] dark:border-[#e59a5c]/25" />
 
         <div className="min-w-0">
-          <p className="text-xs text-[#8a6e58] dark:text-[#b09c8a]">Amal qiladi:</p>
-          <p className="truncate text-sm font-bold text-[#2b1a0f] dark:text-[#f7ece0]">
+          <p className="textFont text-xs text-[#8a6e58] dark:text-[#b09c8a]">Amal qiladi:</p>
+          <p className="textFont truncate text-sm font-bold text-[#2b1a0f] dark:text-[#f7ece0]">
             {formatDate(t.validFrom)} — {formatDate(t.validTo)}
           </p>
         </div>
@@ -283,13 +283,13 @@ const Tickets = () => {
   return (
     <div className="flex flex-col gap-5 pb-3">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-lg text-[var(--muted)]">
+        <p className="textFont flex items-center gap-2 text-lg text-[var(--muted)]">
           <span className="text-[var(--accent)]">❖</span> Jami: {allTickets.length} ta
         </p>
 
         <Link
           to={"/tickets/add"}
-          className="flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_16px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
+          className="titleFont flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2.5 text-sm font-semibold text-white shadow-[inset_0_8px_16px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
         >
           <Plus size={16} /> Qo'shish
         </Link>
@@ -300,9 +300,9 @@ const Tickets = () => {
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--line)] border-t-[var(--accent)]" />
         </div>
       ) : error ? (
-        <p className="py-16 text-center text-[var(--accent)]">{error}</p>
+        <p className="textFont py-16 text-center text-[var(--accent)]">{error}</p>
       ) : allTickets.length === 0 ? (
-        <p className="py-16 text-center text-[var(--muted)]">Chiptalar topilmadi</p>
+        <p className="textFont py-16 text-center text-[var(--muted)]">Chiptalar topilmadi</p>
       ) : (
         <div className="grid grid-cols-3 px-1 items-stretch gap-6 max-xl:grid-cols-2 max-md:grid-cols-1">
           {pageItems.map((t) => (
@@ -313,7 +313,7 @@ const Tickets = () => {
 
       {!loading && !error && lastPage > 1 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-[var(--muted)]">
+          <p className="textFont text-sm text-[var(--muted)]">
             {currentPage} / {lastPage}
           </p>
 
@@ -335,7 +335,7 @@ const Tickets = () => {
                 onClick={() => goTo(p)}
                 className={
                   p === currentPage
-                    ? "flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--accent)] px-2 text-sm font-semibold text-white"
+                    ? "titleFont flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--accent)] px-2 text-sm font-semibold text-white"
                     : pageBtn
                 }
               >
@@ -370,10 +370,10 @@ const Tickets = () => {
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e5484d1a] text-[#e5484d]">
                   <Ticket />
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-[#2b1a0f] dark:text-[#f7ece0]">
+                <h3 className="titleFont mt-4 text-xl font-bold text-[#2b1a0f] dark:text-[#f7ece0]">
                   Chiptani o'chirish
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#8a6e58] dark:text-[#b09c8a]">
+                <p className="textFont mt-2 text-sm leading-relaxed text-[#8a6e58] dark:text-[#b09c8a]">
                   Rostdan ham{" "}
                   <span className="font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
                     {deleteTarget.name}
@@ -387,7 +387,7 @@ const Tickets = () => {
                   type="button"
                   onClick={() => setDeleteTarget(null)}
                   disabled={deleting}
-                  className="flex-1 rounded-xl border border-[#e0d3c1] bg-white py-2.5 text-sm font-semibold text-[#2b1a0f] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50 dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:text-[#f7ece0]"
+                  className="titleFont flex-1 rounded-xl border border-[#e0d3c1] bg-white py-2.5 text-sm font-semibold text-[#2b1a0f] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50 dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:text-[#f7ece0]"
                 >
                   Bekor qilish
                 </button>
@@ -395,7 +395,7 @@ const Tickets = () => {
                   type="button"
                   onClick={confirmDelete}
                   disabled={deleting}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#e5484d] bg-[#e5484d] py-2.5 text-sm font-semibold text-white transition hover:bg-transparent hover:text-[#e5484d] disabled:opacity-70"
+                  className="titleFont flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#e5484d] bg-[#e5484d] py-2.5 text-sm font-semibold text-white transition hover:bg-transparent hover:text-[#e5484d] disabled:opacity-70"
                 >
                   {deleting ? (
                     <>

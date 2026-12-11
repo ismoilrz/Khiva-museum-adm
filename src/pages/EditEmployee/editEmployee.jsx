@@ -8,10 +8,10 @@ const wrapCls =
   "bg-white dark:bg-[#1f1813] border border-[#2b1a0f33] dark:border-[#ef6a1f44] shadow-[0_10px_30px_-8px_#2b1a0f40] dark:shadow-[0_10px_30px_-8px_#0008]"
 
 const labelCls =
-  "mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
+  "titleFont mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
 
 const inputCls =
-  "w-full rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition placeholder:text-[#8a6e58]/70 focus:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] dark:placeholder:text-[#b09c8a]/60"
+  "textFont w-full rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition placeholder:text-[#8a6e58]/70 focus:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] dark:placeholder:text-[#b09c8a]/60"
 
 const fields = [
   { name: "firstName", label: "Ism", placeholder: "Ism kiriting..." },
@@ -203,13 +203,13 @@ const EditEmployee = () => {
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+          <p className="textFont flex items-center gap-2 text-sm text-[var(--muted)]">
             <span className="text-[var(--accent)]">❖</span> Xodim ma'lumotlarini tahrirlash
           </p>
         </div>
         <Link
           to={"/employes"}
-          className="flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
+          className="titleFont flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
         >
           <ArrowLeft size={16} /> Orqaga
         </Link>
@@ -230,10 +230,10 @@ const EditEmployee = () => {
               </div>
 
               <div>
-                <p className="text-sm font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
+                <p className="textFont text-sm font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
                   {image ? image.name : "Rasmni o'zgartirish"}
                 </p>
-                <p className="mt-1 text-xs text-[#8a6e58] dark:text-[#b09c8a]">PNG, JPG yoki WEBP</p>
+                <p className="textFont mt-1 text-xs text-[#8a6e58] dark:text-[#b09c8a]">PNG, JPG yoki WEBP</p>
               </div>
 
               <input
@@ -252,7 +252,7 @@ const EditEmployee = () => {
                   setPreview(null)
                   setExistingImage(null)
                 }}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#e5484d55] py-2.5 text-sm font-medium text-[#e5484d] transition hover:bg-[#e5484d] hover:text-white"
+                className="titleFont mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#e5484d55] py-2.5 text-sm font-medium text-[#e5484d] transition hover:bg-[#e5484d] hover:text-white"
               >
                 <X size={16} /> Rasmni olib tashlash
               </button>
@@ -284,7 +284,7 @@ const EditEmployee = () => {
                             key={lang}
                             type="button"
                             onClick={() => setActiveLang(lang)}
-                            className={`rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase transition ${
+                            className={`titleFont rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase transition ${
                               activeLang === lang
                                 ? "bg-[var(--accent)] text-white"
                                 : "border border-[#2b1a0f33] bg-[#fffaf4] text-[#8a6e58] dark:border-[#ffdcbe26] dark:bg-[#2b221b] dark:text-[#b09c8a]"
@@ -339,13 +339,13 @@ const EditEmployee = () => {
         </div>
 
         <div className="flex items-center justify-end gap-3 border-t border-[#2b1a0f1a] bg-[#f6ead9] px-6 py-4 dark:border-[#ffdcbe14] dark:bg-[#2a2019] max-sm:px-4">
-          <button type="button" onClick={() => navigate("/employes")} className="tab-btn">
+          <button type="button" onClick={() => navigate("/employes")} className="titleFont tab-btn">
             Bekor qilish
           </button>
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5 disabled:opacity-50"
+            className="titleFont flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5 disabled:opacity-50"
           >
             <SaveCheck size={18} /> {loading ? "Saqlanmoqda..." : "Yangilash"}
           </button>

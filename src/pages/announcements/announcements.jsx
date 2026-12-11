@@ -122,26 +122,26 @@ const Announcements = () => {
   }
 
   if (error) {
-    return <p className="p-4 text-center text-[#e5484d]">{error}</p>
+    return <p className="textFont p-4 text-center text-[#e5484d]">{error}</p>
   }
 
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-lg text-[var(--muted)]">
+        <p className="textFont flex items-center gap-2 text-lg text-[var(--muted)]">
           <span className="text-[var(--accent)]">❖</span> Jami: {meta.total} ta
         </p>
 
         <Link
           to={"/announcements/add"}
-          className="flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[0_8px_16px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
+          className="titleFont flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_0_8px_16px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
         >
           <Plus size={16} /> Qo'shish
         </Link>
       </div>
 
       {data.length === 0 ? (
-        <p className="py-16 text-center text-[var(--muted)]">E'lonlar topilmadi</p>
+        <p className="textFont py-16 text-center text-[var(--muted)]">E'lonlar topilmadi</p>
       ) : (
         <div
           className={`grid grid-cols-4 gap-5 transition-opacity max-2xl:grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-1 ${
@@ -169,18 +169,18 @@ const Announcements = () => {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
-                  <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-2.5 py-1 text-xs font-bold text-white shadow-md">
+                  <span className="titleFont absolute left-3 top-3 flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-2.5 py-1 text-xs font-bold text-white shadow-md">
                     <CalendarDays size={13} />
                     {formatDate(item.createdAt)}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <h4 className="line-clamp-1 text-lg font-bold text-[var(--text)]">
+                  <h4 className="titleFont line-clamp-1 text-lg font-bold text-[var(--text)]">
                     {item.title?.uz}
                   </h4>
                   <span className="my-3 block h-0.5 w-10 bg-[var(--accent)]" />
-                  <p className="line-clamp-2 text-sm leading-relaxed text-[var(--muted)]">
+                  <p className="textFont line-clamp-2 text-sm leading-relaxed text-[var(--muted)]">
                     {stripHtml(item.description?.uz)}
                   </p>
                 </div>
@@ -189,14 +189,14 @@ const Announcements = () => {
                   <Link
                     to={`/announcements/edit/${itemId}`}
                     title="Tahrirlash"
-                    className="flex items-center justify-center gap-2 border-r border-[#efe7db] bg-[#f7f2eb] py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white dark:border-[#e59a5c]/10 dark:bg-[#2c221b]"
+                    className="titleFont flex items-center justify-center gap-2 border-r border-[#efe7db] bg-[#f7f2eb] py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white dark:border-[#e59a5c]/10 dark:bg-[#2c221b]"
                   >
                     <SquarePen size={16} /> Tahrirlash
                   </Link>
                   <button
                     title="O'chirish"
                     onClick={() => openModal(itemId, item.title?.uz)}
-                    className="flex items-center justify-center gap-2 bg-[#f7f2eb] py-3 text-sm font-semibold text-[#e5484d] transition hover:bg-[#e5484d] hover:text-white dark:bg-[#2c221b]"
+                    className="titleFont flex items-center justify-center gap-2 bg-[#f7f2eb] py-3 text-sm font-semibold text-[#e5484d] transition hover:bg-[#e5484d] hover:text-white dark:bg-[#2c221b]"
                   >
                     <Trash size={16} /> O'chirish
                   </button>
@@ -219,7 +219,7 @@ const Announcements = () => {
 
           {getPages().map((p, i) =>
             p === "..." ? (
-              <span key={`dots-${i}`} className="px-1 text-[var(--muted)]">
+              <span key={`dots-${i}`} className="textFont px-1 text-[var(--muted)]">
                 ...
               </span>
             ) : (
@@ -227,7 +227,7 @@ const Announcements = () => {
                 key={p}
                 onClick={() => setPage(p)}
                 disabled={loading}
-                className={`h-10 min-w-10 rounded-xl border px-3 text-sm font-semibold transition ${
+                className={`titleFont h-10 min-w-10 rounded-xl border px-3 text-sm font-semibold transition ${
                   p === page
                     ? "border-transparent bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] text-white shadow-[0_8px_16px_-8px_var(--accent)]"
                     : "border-[#e0d3c1] bg-white text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] dark:border-[#e59a5c]/20 dark:bg-[#221b16]"
@@ -262,19 +262,19 @@ const Announcements = () => {
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e5484d1a] text-[#e5484d]">
                   <Megaphone size={28} />
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-[#2b1a0f] dark:text-[#f7ece0]">
+                <h3 className="titleFont mt-4 text-xl font-bold text-[#2b1a0f] dark:text-[#f7ece0]">
                   E'lonni o'chirish
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#8a6e58] dark:text-[#b09c8a]">
+                <p className="textFont mt-2 text-sm leading-relaxed text-[#8a6e58] dark:text-[#b09c8a]">
                   Rostdan ham{" "}
-                  <span className="font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
+                  <span className="titleFont font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
                     {deleteTarget.name}
                   </span>{" "}
                   ni o'chirmoqchimisiz?
                 </p>
 
                 {deleteError && (
-                  <p className="mt-4 w-full rounded-lg border border-[#e5484d55] bg-[#e5484d14] px-3 py-2 text-sm text-[#e5484d]">
+                  <p className="textFont mt-4 w-full rounded-lg border border-[#e5484d55] bg-[#e5484d14] px-3 py-2 text-sm text-[#e5484d]">
                     {deleteError}
                   </p>
                 )}
@@ -285,7 +285,7 @@ const Announcements = () => {
                   type="button"
                   onClick={closeModal}
                   disabled={deleting}
-                  className="flex-1 rounded-xl border border-[#e0d3c1] bg-white py-2.5 text-sm font-semibold text-[#2b1a0f] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50 dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:text-[#f7ece0]"
+                  className="titleFont flex-1 rounded-xl border border-[#e0d3c1] bg-white py-2.5 text-sm font-semibold text-[#2b1a0f] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50 dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:text-[#f7ece0]"
                 >
                   Bekor qilish
                 </button>
@@ -293,7 +293,7 @@ const Announcements = () => {
                   type="button"
                   onClick={confirmDelete}
                   disabled={deleting}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#e5484d] bg-[#e5484d] py-2.5 text-sm font-semibold text-white transition hover:bg-transparent hover:text-[#e5484d] disabled:opacity-70"
+                  className="titleFont flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#e5484d] bg-[#e5484d] py-2.5 text-sm font-semibold text-white transition hover:bg-transparent hover:text-[#e5484d] disabled:opacity-70"
                 >
                   {deleting ? (
                     <>

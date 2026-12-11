@@ -1,13 +1,63 @@
 import { Moon, SunDim } from "lucide-react"
-import { matchPath, useLocation } from "react-router-dom"
+import { Link, matchPath, useLocation } from "react-router-dom"
 import { useTheme } from "../../context/themeContext"
 import { routes } from "../../router/routes"
+import { useEffect, useState } from "react"
+import Api from "../../service/api.service"
+
+const readStoredAdmin = () => {
+  try {
+    return JSON.parse(localStorage.getItem("admin") || "null")
+  } catch {
+    return null
+  }
+}
+
+const getAvatar = (p) =>
+  p?.avatar ||
+  p?.avatarUrl ||
+  p?.image ||
+  p?.images?.find((i) => i.mainImage)?.url ||
+  p?.images?.[0]?.url ||
+  null
 
 const Header = () => {
   const { theme, toggleTheme } = useTheme()
   const { pathname } = useLocation()
 
+  const [profile, setProfile] = useState(readStoredAdmin)
+
   const currentRoute = routes.find((r) => matchPath({ path: r.path, end: true }, pathname)) || routes[0]
+
+  useEffect(() => {
+    let cancelled = false
+    const load = async () => {
+      try {
+        const res = await Api.get("/profile")
+        const d = res.data
+        const p = d?.profile ?? d?.user ?? d?.admin ?? d?.data ?? d
+        if (!cancelled && p) setProfile(p)
+      } catch {
+        /*  */
+      }
+    }
+    load()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    const onUpdate = (e) => {
+      if (e.detail) setProfile(e.detail)
+    }
+    window.addEventListener("profile-updated", onUpdate)
+    return () => window.removeEventListener("profile-updated", onUpdate)
+  }, [])
+
+  const fullName = `${profile?.firstName || ""} ${profile?.lastName || ""}`.trim()
+  const avatar = getAvatar(profile)
+  const initial = (profile?.firstName?.[0] || profile?.email?.[0] || "A").toUpperCase()
 
   return (
     <header className="flex h-auto w-full items-center justify-between gap-4">
@@ -26,19 +76,21 @@ const Header = () => {
           {theme === "dark" ? <SunDim size={20} /> : <Moon size={20} />}
         </button>
 
-        <div className="card flex items-center gap-3 rounded-full py-1.5 pl-2 pr-5">
-          <div className="arch-frame h-11 w-11 shrink-0">
-            <img
-              className="h-full w-full object-cover"
-              src="https://i.pinimg.com/originals/bc/07/c7/bc07c7b6056539180577724141074f20.png"
-              alt="avatar"
-            />
+        <Link to={"/profile"} className="card flex items-center gap-3 rounded-full py-1.5 pl-2 pr-5 max-sm:pr-2">
+          <div className="arch-frame rounded-full overflow-hidden border border-[var(--accent-2)] h-11 w-11 shrink-0 overflow-hidden">
+            {avatar ? (
+              <img className="h-full w-full object-cover" src={avatar} alt="avatar" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-lg font-bold text-[var(--accent)]">
+                {initial}
+              </div>
+            )}
           </div>
-          <div className="flex flex-col leading-tight">
-            <h5 className="t-main text-[15px] font-semibold">Nadia Rachel</h5>
-            <p className="t-muted text-[12px]">rachel_9999@gmail.com</p>
+          <div className="flex min-w-0 flex-col leading-tight max-sm:hidden">
+            <h5 className="t-main max-w-[180px] truncate text-[15px] font-semibold">{fullName || "Admin"}</h5>
+            <p className="t-muted max-w-[180px] truncate text-[12px]">{profile?.email || "admin"}</p>
           </div>
-        </div>
+        </Link>
       </div>
     </header>
   )

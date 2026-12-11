@@ -8,10 +8,10 @@ const cardCls =
   "rounded-2xl border border-[#e0d3c1] bg-white shadow-sm dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:shadow-[inset_0_1px_0_0_rgba(255,215,180,0.12),0_12px_28px_-12px_rgba(0,0,0,0.65)]"
 
 const labelCls =
-  "mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
+  "titleFont mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
 
 const inputCls =
-  "w-full rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition placeholder:text-[#8a6e58]/70 focus:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] dark:placeholder:text-[#b09c8a]/60"
+  "textFont w-full rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition placeholder:text-[#8a6e58]/70 focus:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] dark:placeholder:text-[#b09c8a]/60"
 
 const okBorder = "border-[#2b1a0f33] dark:border-[#ffdcbe26]"
 const errBorder =
@@ -128,12 +128,12 @@ const AddNews = () => {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+        <p className="textFont flex items-center gap-2 text-sm text-[var(--muted)]">
           <span className="text-[var(--accent)]">❖</span> Yangi yangilik qo'shish
         </p>
         <Link
           to={"/news"}
-          className="flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
+          className="titleFont flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
         >
           <ArrowLeft size={16} /> Orqaga
         </Link>
@@ -165,7 +165,7 @@ const AddNews = () => {
                       ? `${LANG_NAMES[lang]}: bo'sh, UZ dagi matn ishlatiladi`
                       : `${LANG_NAMES[lang]}: yetishmayapti: ${s.missing.join(", ")}`
                   }
-                  className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold uppercase transition ${
+                  className={`titleFont flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold uppercase transition ${
                     isActive
                       ? "border-transparent bg-[var(--accent)] text-white"
                       : uzError
@@ -177,7 +177,7 @@ const AddNews = () => {
 
                   {complete ? (
                     <span
-                      className={`flex h-4 w-4 items-center justify-center rounded-full ${
+                      className={`textFont flex h-4 w-4 items-center justify-center rounded-full ${
                         isActive ? "bg-white text-[var(--accent)]" : "bg-[#2fa564] text-white"
                       }`}
                     >
@@ -185,7 +185,7 @@ const AddNews = () => {
                     </span>
                   ) : partial ? (
                     <span
-                      className={`rounded-md px-1.5 py-0.5 text-[10px] ${
+                      className={`textFont rounded-md px-1.5 py-0.5 text-[10px] ${
                         isActive ? "bg-white/25 text-white" : "bg-[#f5a524]/20 text-[#c47f0a]"
                       }`}
                     >
@@ -251,10 +251,10 @@ const AddNews = () => {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e2580f1a] text-[var(--accent)]">
                       <ImagePlus size={24} />
                     </div>
-                    <p className="text-sm font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
+                    <p className="textFont text-sm font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
                       Rasm tanlang
                     </p>
-                    <p className="text-xs text-[#8a6e58] dark:text-[#b09c8a]">PNG, JPG yoki WEBP</p>
+                    <p className="textFont text-xs text-[#8a6e58] dark:text-[#b09c8a]">PNG, JPG yoki WEBP</p>
                   </>
                 )}
 
@@ -280,7 +280,7 @@ const AddNews = () => {
             </div>
 
             {image && (
-              <p className="mt-3 line-clamp-1 text-xs text-[#8a6e58] dark:text-[#b09c8a]">
+              <p className="textFont mt-3 line-clamp-1 text-xs text-[#8a6e58] dark:text-[#b09c8a]">
                 {image.name}
               </p>
             )}
@@ -292,11 +292,11 @@ const AddNews = () => {
                 const s = status[lang]
                 return (
                   <div key={lang} className="flex items-start justify-between gap-2">
-                    <span className="font-bold uppercase text-[#2b1a0f] dark:text-[#f7ece0]">
+                    <span className="titleFont font-bold uppercase text-[#2b1a0f] dark:text-[#f7ece0]">
                       {lang}
                     </span>
                     <span
-                      className={`text-right ${
+                      className={`textFont text-right ${
                         s.count === TOTAL
                           ? "text-[#2fa564]"
                           : lang === "uz" && submitted
@@ -318,12 +318,12 @@ const AddNews = () => {
             <div className="h-px bg-[#efe7db] dark:bg-[#e59a5c]/10" />
 
             {error && (
-              <p className="rounded-lg border border-[#e5484d55] bg-[#e5484d14] px-3 py-2 text-sm text-[#e5484d]">
+              <p className="textFont rounded-lg border border-[#e5484d55] bg-[#e5484d14] px-3 py-2 text-sm text-[#e5484d]">
                 {error}
               </p>
             )}
             {submitted && (uzIncomplete || !image) && (
-              <p className="text-xs text-[#e5484d]">
+              <p className="textFont text-xs text-[#e5484d]">
                 Saqlash uchun barcha tillardagi nom, tavsif va rasm majburiy.
               </p>
             )}
@@ -331,13 +331,13 @@ const AddNews = () => {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-3 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition duration-200 hover:-translate-y-0.5 disabled:opacity-50"
+              className="titleFont flex items-center justify-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-3 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition duration-200 hover:-translate-y-0.5 disabled:opacity-50"
             >
               <SaveCheck size={18} /> {loading ? "Saqlanmoqda..." : "Saqlash"}
             </button>
             <Link
               to={"/news"}
-              className="w-full rounded-xl bg-[var(--hover)] py-2 text-center font-medium duration-200 hover:bg-[var(--sand)] hover:text-white hover:dark:text-[#000]"
+              className="titleFont w-full rounded-xl bg-[var(--hover)] py-2 text-center font-medium duration-200 hover:bg-[var(--sand)] hover:text-white hover:dark:text-[#000]"
             >
               Bekor qilish
             </Link>

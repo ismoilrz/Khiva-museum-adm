@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, BriefcasePlus, ChartNoAxesCombined, ClipboardPen, FilePenLine, ImagePlus, Images, ListPlus, Megaphone, Newspaper, NotebookPen, PlayingCardsFan, Send, ServerCog, ServerPlus, ShieldCheck, SquareKanbanPlus, TagPlus, Tags, TicketCheck, UserPen, Users } from "lucide-react";
+import { BriefcaseBusiness, BriefcasePlus, ChartNoAxesCombined, ClipboardPen, FilePenLine, ImagePlus, Images, ListPlus, Megaphone, Newspaper, NotebookPen, PlayingCardsFan, Send, ServerCog, ServerPlus, ShieldCheck, SquareKanbanPlus, TagPlus, Tags, TicketCheck, UserPen, UserRound, Users } from "lucide-react";
 import Admins from "../pages/admins/admins";
 import Announcements from "../pages/announcements/announcements";
 import Collections from "../pages/collections/collections";
@@ -6,7 +6,6 @@ import Dashboard from "../pages/dashboard/dashboard";
 import Employes from "../pages/employes/employes";
 import Gallery from "../pages/gallery/gallery";
 import News from "../pages/news/news";
-import OrderTickets from "../pages/orderTickets/orderTickets";
 import Requests from "../pages/requests/requests";
 import Tickets from "../pages/tickets/tickets";
 import Login from "../pages/login/login";
@@ -22,6 +21,8 @@ import EditAnnouncement from "../pages/EditAnnouncements/editAnnouncements";
 import AddGallery from "../pages/addGallery/addGallery";
 import AddTicket from "../pages/addTicket/addTickets";
 import EditTickets from "../pages/editTickets/editTickets";
+import TicketOrders from "../pages/orderTickets/orderTickets";
+import Profile from "../pages/profile/profile";
 
 export const routes = [
     {
@@ -92,7 +93,7 @@ export const routes = [
         path: "/ordertickets",
         label: "Sotilgan Chiptalar",
         icon: <TicketCheck />,
-        element: <OrderTickets />
+        element: <TicketOrders />
     },
     {
         id: 11,
@@ -182,5 +183,12 @@ export const routes = [
         label: "Chipta tarifini tahrirlash",
         icon: <NotebookPen />,
         element: <EditTickets />
+    },
+    {
+        id: 24,
+        path: "/profile",
+        label: "Profil",
+        icon: <UserRound />,
+        element: <Profile />
     }
 ]

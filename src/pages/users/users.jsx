@@ -12,10 +12,10 @@ const STATUS_OPTIONS = [
 ]
 
 const thCls =
-  "px-5 py-3.5 text-left text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap text-[var(--accent)] bg-[#f7f2eb] dark:bg-[#2c221b] border-b border-[#e6dac8] dark:border-[#e59a5c]/15"
+  "titleFont px-5 py-3.5 text-left text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap text-[var(--accent)] bg-[#f7f2eb] dark:bg-[#2c221b] border-b border-[#e6dac8] dark:border-[#e59a5c]/15"
 
 const pageBtn =
-  "flex h-9 min-w-9 items-center justify-center rounded-[10px] border border-[#e0d3c1] bg-[#f7f2eb] px-2 text-sm font-semibold text-[var(--text)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#e0d3c1] disabled:hover:text-[var(--text)] dark:border-[#e59a5c]/20 dark:bg-[#2c221b]"
+  "titleFont flex h-9 min-w-9 items-center justify-center rounded-[10px] border border-[#e0d3c1] bg-[#f7f2eb] px-2 text-sm font-semibold text-[var(--text)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#e0d3c1] disabled:hover:text-[var(--text)] dark:border-[#e59a5c]/20 dark:bg-[#2c221b]"
 
 const formatDate = (dateString) => {
   if (!dateString) return "—"
@@ -136,7 +136,7 @@ const Users = () => {
   return (
     <div className="flex flex-col gap-5 pb-3">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-lg text-[var(--muted)]">
+        <p className="textFont flex items-center gap-2 text-lg text-[var(--muted)]">
           <span className="text-[var(--accent)]">❖</span> Jami: {filtered.length} ta
         </p>
 
@@ -151,7 +151,7 @@ const Users = () => {
               placeholder="Ism yoki email bo'yicha..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-[var(--line)] bg-[var(--btn)] py-2.5 pl-10 pr-3.5 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+              className="textFont w-full rounded-xl border border-[var(--line)] bg-[var(--btn)] py-2.5 pl-10 pr-3.5 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
             />
           </div>
 
@@ -159,7 +159,7 @@ const Users = () => {
             <button
               type="button"
               onClick={() => setDropdownOpen((v) => !v)}
-              className={`flex min-w-40 items-center justify-between gap-2 rounded-xl border bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-3.5 py-2.5 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] outline-none ${
+              className={`titleFont flex min-w-40 items-center justify-between gap-2 rounded-xl border bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-3.5 py-2.5 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] outline-none ${
                 dropdownOpen || statusFilter !== "all"
                   ? "border-[var(--accent)]"
                   : "border-transparent"
@@ -184,7 +184,7 @@ const Users = () => {
                         setStatusFilter(opt.value)
                         setDropdownOpen(false)
                       }}
-                      className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
+                      className={`textFont flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
                         active
                           ? "bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] font-semibold text-white"
                           : "text-[#2b1a0f] hover:bg-[#faf6f0] dark:text-[#f7ece0] dark:hover:bg-[var(--hover)]"
@@ -207,9 +207,9 @@ const Users = () => {
             <div className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--line)] border-t-[var(--accent)]" />
           </div>
         ) : error ? (
-          <p className="py-16 text-center text-[var(--accent)]">{error}</p>
+          <p className="textFont py-16 text-center text-[var(--accent)]">{error}</p>
         ) : filtered.length === 0 ? (
-          <p className="py-16 text-center text-[var(--muted)]">Foydalanuvchilar topilmadi</p>
+          <p className="textFont py-16 text-center text-[var(--muted)]">Foydalanuvchilar topilmadi</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
@@ -218,7 +218,6 @@ const Users = () => {
                   <th className={thCls}>Rasm</th>
                   <th className={thCls}>Ism familiya</th>
                   <th className={thCls}>Email</th>
-                  <th className={thCls}>Rol</th>
                   <th className={thCls}>Email holati</th>
                   <th className={thCls}>Ro'yxatdan o'tgan</th>
                 </tr>
@@ -239,43 +238,33 @@ const Users = () => {
                           {avatar ? (
                             <img className="h-full w-full object-cover" src={avatar} alt="" />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center font-bold uppercase text-[var(--accent)]">
+                            <div className="titleFont flex h-full w-full items-center justify-center font-bold uppercase text-[var(--accent)]">
                               {user.firstName?.[0] || user.email?.[0]}
                             </div>
                           )}
                         </div>
                       </td>
 
-                      <td className="px-5 py-3 font-semibold">{fullName || "—"}</td>
+                      <td className="titleFont px-5 py-3 font-semibold">{fullName || "—"}</td>
 
-                      <td className="px-5 py-3 text-[var(--muted)]">{user.email || "—"}</td>
+                      <td className="textFont px-5 py-3 text-[var(--muted)]">{user.email || "—"}</td>
 
-                      <td className="px-5 py-3">
-                        <span
-                          className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold capitalize ${
-                            isAdmin
-                              ? "border-[var(--accent)]/40 bg-[#e2580f1a] text-[var(--accent)]"
-                              : "border-[#e0d3c1] bg-[#f7f2eb] text-[var(--text)] dark:border-[#e59a5c]/20 dark:bg-[#2c221b]"
-                          }`}
-                        >
-                          {user.role || "—"}
-                        </span>
-                      </td>
+                      
 
                       <td className="px-5 py-3">
                         {user.emailVerified ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2fa5641a] px-3 py-1 text-xs font-semibold text-[#2fa564]">
+                          <span className="titleFont inline-flex items-center gap-1.5 rounded-full bg-[#2fa5641a] px-3 py-1 text-xs font-semibold text-[#2fa564]">
                             <CircleCheck size={14} /> Tasdiqlangan
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5a52420] px-3 py-1 text-xs font-semibold text-[#c47f0a]">
+                          <span className="titleFont inline-flex items-center gap-1.5 rounded-full bg-[#f5a52420] px-3 py-1 text-xs font-semibold text-[#c47f0a]">
                             <Clock size={14} /> Kutilmoqda
                           </span>
                         )}
                       </td>
 
                       <td className="px-5 py-3">
-                        <span className="inline-block rounded-full border border-[#e0d3c1] bg-[#f7f2eb] px-3 py-1 text-xs font-semibold text-[var(--text)] dark:border-[#e59a5c]/20 dark:bg-[#2c221b]">
+                        <span className="titleFont inline-block rounded-full border border-[#e0d3c1] bg-[#f7f2eb] px-3 py-1 text-xs font-semibold text-[var(--text)] dark:border-[#e59a5c]/20 dark:bg-[#2c221b]">
                           {formatDate(user.createdAt)}
                         </span>
                       </td>
@@ -290,7 +279,7 @@ const Users = () => {
 
       {!loading && !error && lastPage > 1 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-[var(--muted)]">
+          <p className="textFont text-sm text-[var(--muted)]">
             {currentPage} / {lastPage}
           </p>
 
@@ -312,7 +301,7 @@ const Users = () => {
                 onClick={() => goTo(p)}
                 className={
                   p === currentPage
-                    ? "flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--accent)] px-2 text-sm font-semibold text-white"
+                    ? "titleFont flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[var(--accent)] px-2 text-sm font-semibold text-white"
                     : pageBtn
                 }
               >

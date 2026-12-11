@@ -9,10 +9,10 @@ const cardCls =
   "rounded-2xl border border-[#e0d3c1] bg-white shadow-sm dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:shadow-[inset_0_1px_0_0_rgba(255,215,180,0.12),0_12px_28px_-12px_rgba(0,0,0,0.65)]"
 
 const labelCls =
-  "mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
+  "titleFont mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-[#8a6e58] dark:text-[#b09c8a]"
 
 const inputCls =
-  "w-full rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition placeholder:text-[#8a6e58]/70 focus:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] dark:placeholder:text-[#b09c8a]/60 dark:[color-scheme:dark]"
+  "textFont w-full rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition placeholder:text-[#8a6e58]/70 focus:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] dark:placeholder:text-[#b09c8a]/60 dark:[color-scheme:dark]"
 
 const okBorder = "border-[#2b1a0f33] dark:border-[#ffdcbe26]"
 const errBorder =
@@ -204,12 +204,12 @@ const AddTicket = () => {
   return (
     <div className="flex flex-col gap-5 pb-3">
       <div className="flex items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+        <p className="textFont flex items-center gap-2 text-sm text-[var(--muted)]">
           <span className="text-[var(--accent)]">❖</span> Yangi chipta qo'shish
         </p>
         <Link
           to={"/tickets"}
-          className="flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
+          className="titleFont flex items-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-2 text-sm font-semibold text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
         >
           <ArrowLeft size={16} /> Orqaga
         </Link>
@@ -240,7 +240,7 @@ const AddTicket = () => {
                         ? `${LANG_NAMES[lang]}: hammasi to'ldirilgan`
                         : `${LANG_NAMES[lang]}: yetishmayapti: ${s.missing.join(", ")}`
                     }
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold uppercase transition ${
+                    className={`titleFont flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold uppercase transition ${
                       isActiveTab
                         ? "border-transparent bg-[var(--accent)] text-white"
                         : "border-[#2b1a0f33] bg-[#fffaf4] text-[#8a6e58] hover:border-[var(--accent)] dark:border-[#ffdcbe26] dark:bg-[#2b221b] dark:text-[#b09c8a]"
@@ -250,7 +250,7 @@ const AddTicket = () => {
 
                     {complete ? (
                       <span
-                        className={`flex h-4 w-4 items-center justify-center rounded-full ${
+                        className={`textFont flex h-4 w-4 items-center justify-center rounded-full ${
                           isActiveTab ? "bg-white text-[var(--accent)]" : "bg-[#2fa564] text-white"
                         }`}
                       >
@@ -258,7 +258,7 @@ const AddTicket = () => {
                       </span>
                     ) : partial ? (
                       <span
-                        className={`rounded-md px-1.5 py-0.5 text-[10px] ${
+                        className={`textFont rounded-md px-1.5 py-0.5 text-[10px] ${
                           isActiveTab ? "bg-white/25 text-white" : "bg-[#f5a524]/20 text-[#c47f0a]"
                         }`}
                       >
@@ -291,7 +291,7 @@ const AddTicket = () => {
 
             <div>
               <label className={labelCls}>Qoidalar</label>
-              <div className={rulesEmpty ? "rounded-xl ring-2 ring-red-500/60" : ""}>
+              <div className={`textFont ${rulesEmpty ? "rounded-xl ring-2 ring-red-500/60" : ""}`}>
                 <TextEditor
                   key={activeLang}
                   value={rules[activeLang]}
@@ -309,7 +309,7 @@ const AddTicket = () => {
                   <button
                     type="button"
                     onClick={() => setDropdownOpen((v) => !v)}
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition hover:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] ${
+                    className={`textFont flex w-full items-center justify-between gap-2 rounded-xl border bg-[#fffaf4] px-4 py-3 text-sm text-[#2b1a0f] outline-none transition hover:border-[var(--accent)] dark:bg-[#2b221b] dark:text-[#f7ece0] ${
                       dropdownOpen ? "border-[var(--accent)]" : okBorder
                     }`}
                   >
@@ -334,7 +334,7 @@ const AddTicket = () => {
                               setCategory(opt.value)
                               setDropdownOpen(false)
                             }}
-                            className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
+                            className={`textFont flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
                               active
                                 ? "bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] font-semibold text-white"
                                 : "text-[#2b1a0f] hover:bg-[#faf6f0] dark:text-[#f7ece0] dark:hover:bg-[var(--hover)]"
@@ -419,7 +419,7 @@ const AddTicket = () => {
                   className={`${inputCls} ${toEmpty ? errBorder : okBorder}`}
                 />
                 {dateOrderBad && (
-                  <p className="mt-1.5 text-xs text-[#e5484d]">
+                  <p className="textFont mt-1.5 text-xs text-[#e5484d]">
                     Tugash sanasi boshlanishdan oldin bo'lmasligi kerak
                   </p>
                 )}
@@ -477,7 +477,7 @@ const AddTicket = () => {
                   type="button"
                   onClick={addService}
                   title="Qo'shish"
-                  className="flex w-12 shrink-0 items-center justify-center rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
+                  className="titleFont flex w-12 shrink-0 items-center justify-center rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5"
                 >
                   <Plus size={18} />
                 </button>
@@ -488,7 +488,7 @@ const AddTicket = () => {
                   {services.map((s, i) => (
                     <li
                       key={`${s}-${i}`}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-[#e0d3c1] bg-[#f7f2eb] px-3.5 py-2.5 text-sm text-[#2b1a0f] dark:border-[#e59a5c]/20 dark:bg-[#2c221b] dark:text-[#f7ece0]"
+                      className="textFont flex items-center justify-between gap-3 rounded-xl border border-[#e0d3c1] bg-[#f7f2eb] px-3.5 py-2.5 text-sm text-[#2b1a0f] dark:border-[#e59a5c]/20 dark:bg-[#2c221b] dark:text-[#f7ece0]"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <Check size={16} className="shrink-0 text-[#2fa564]" />
@@ -518,11 +518,11 @@ const AddTicket = () => {
               className="flex items-center justify-between gap-3 text-left"
             >
               <span>
-                <span className="block text-sm font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
+                <span className="titleFont block text-sm font-semibold text-[#2b1a0f] dark:text-[#f7ece0]">
                   Holati
                 </span>
                 <span
-                  className={`block text-xs ${
+                  className={`textFont block text-xs ${
                     isActive ? "text-[#2fa564]" : "text-[#8a6e58] dark:text-[#b09c8a]"
                   }`}
                 >
@@ -549,11 +549,11 @@ const AddTicket = () => {
                 const s = status[lang]
                 return (
                   <div key={lang} className="flex items-start justify-between gap-2">
-                    <span className="font-bold uppercase text-[#2b1a0f] dark:text-[#f7ece0]">
+                    <span className="titleFont font-bold uppercase text-[#2b1a0f] dark:text-[#f7ece0]">
                       {lang}
                     </span>
                     <span
-                      className={`text-right ${
+                      className={`textFont text-right ${
                         s.count === 2
                           ? "text-[#2fa564]"
                           : submitted
@@ -575,13 +575,13 @@ const AddTicket = () => {
             <div className="h-px bg-[#efe7db] dark:bg-[#e59a5c]/10" />
 
             {missingFields.length === 0 ? (
-              <p className="flex items-center gap-2 text-xs font-semibold text-[#2fa564]">
+              <p className="textFont flex items-center gap-2 text-xs font-semibold text-[#2fa564]">
                 <Check size={14} strokeWidth={3} /> Hamma maydon to'ldirilgan
               </p>
             ) : (
               <div>
                 <p
-                  className={`mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] ${
+                  className={`titleFont mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] ${
                     submitted ? "text-[#e5484d]" : "text-[#c47f0a]"
                   }`}
                 >
@@ -591,7 +591,7 @@ const AddTicket = () => {
                   {missingFields.map((f) => (
                     <li
                       key={f}
-                      className={`rounded-md px-2 py-1 text-[11px] font-semibold ${
+                      className={`textFont rounded-md px-2 py-1 text-[11px] font-semibold ${
                         submitted
                           ? "bg-[#e5484d14] text-[#e5484d]"
                           : "bg-[#f5a524]/15 text-[#c47f0a]"
@@ -609,13 +609,13 @@ const AddTicket = () => {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-3 text-sm font-semibold text-white shadow-[0_8px_1px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition duration-200 hover:-translate-y-0.5 disabled:opacity-50"
+              className="titleFont flex items-center justify-center gap-2 rounded-xl bg-[image:linear-gradient(120deg,var(--accent),var(--accent-2))] px-4.5 py-3 text-sm font-semibold text-white shadow-[0_8px_1px_-8px_var(--accent),inset_1px_1px_0_rgba(255,255,255,0.35)] transition duration-200 hover:-translate-y-0.5 disabled:opacity-50"
             >
               <SaveCheck size={18} /> {loading ? "Saqlanmoqda..." : "Saqlash"}
             </button>
             <Link
               to={"/tickets"}
-              className="w-full rounded-xl bg-[var(--hover)] py-2 text-center font-medium duration-200 hover:bg-[var(--sand)] hover:text-white hover:dark:text-[#000]"
+              className="titleFont w-full rounded-xl bg-[var(--hover)] py-2 text-center font-medium duration-200 hover:bg-[var(--sand)] hover:text-white hover:dark:text-[#000]"
             >
               Bekor qilish
             </Link>
