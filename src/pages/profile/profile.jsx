@@ -17,7 +17,7 @@ import {
 } from "lucide-react"
 
 const MAX_AVATAR_MB = 5
-const SUCCESS_NOTICE_MS = 4000 // yashil xabar necha millisekunddan keyin yo'qoladi
+const SUCCESS_NOTICE_MS = 4000
 
 const panel =
   "rounded-2xl border border-[#e0d3c1] bg-white shadow-sm dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:shadow-[inset_0_1px_0_0_rgba(255,215,180,0.12),0_12px_28px_-12px_rgba(0,0,0,0.65)]"
@@ -210,6 +210,9 @@ const Profile = () => {
   const nameChanged =
     firstName.trim() !== (profile.firstName || "") || lastName.trim() !== (profile.lastName || "")
 
+  const touchUpdated = () =>
+    setProfile((p) => (p ? { ...p, updatedAt: new Date().toISOString() } : p))
+
   const openFilePicker = () => {
     if (!avatarBusy) fileRef.current?.click()
   }
@@ -242,6 +245,7 @@ const Profile = () => {
       fd.append("file", file)
       await Api.put("/profile/avatar", fd, { headers: { "Content-Type": "multipart/form-data" } })
       await load()
+      touchUpdated()
       setAvatarNotice({ type: "success", text: "Avatar yangilandi" })
     } catch (err) {
       setAvatarNotice({ type: "error", text: errMsg(err, "Avatarni yuklashda xatolik!") })
@@ -256,6 +260,7 @@ const Profile = () => {
     try {
       await Api.delete("/profile/avatar")
       await load()
+      touchUpdated()
       setConfirmDelete(false)
       setAvatarModal(false)
       setAvatarNotice({ type: "success", text: "Avatar o'chirildi" })

@@ -114,7 +114,7 @@ const Notifications = () => {
                 >
                   <div
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: "#1f8aa01f", color: "#1f8aa0" }}
+                    style={{ backgroundColor: "#91431945", color: "#ef6a1f" }}
                   >
                     <UserRound size={20} />
                   </div>

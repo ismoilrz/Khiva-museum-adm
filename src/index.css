@@ -49,7 +49,9 @@ body {
 
 .titleFont {
   font-family: "Bricolage Grotesque";
+  /* background-color: #91431945; */
 }
+
 
 .textFont {
   font-family: "Rubik";
