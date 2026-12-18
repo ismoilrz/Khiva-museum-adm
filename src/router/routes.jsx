@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, BriefcasePlus, ChartNoAxesCombined, ClipboardPen, FilePenLine, ImagePlus, Images, ListPlus, Megaphone, Newspaper, NotebookPen, PlayingCardsFan, Send, ServerCog, ServerPlus, ShieldCheck, SquareKanbanPlus, TagPlus, Tags, TicketCheck, UserPen, UserRound, Users } from "lucide-react";
+import { Bell, BriefcaseBusiness, BriefcasePlus, ChartNoAxesCombined, ClipboardPen, FilePenLine, ImagePlus, Images, ListPlus, Megaphone, Newspaper, NotebookPen, PlayingCardsFan, Send, ServerCog, ServerPlus, ShieldCheck, SquareKanbanPlus, TagPlus, Tags, TicketCheck, UserPen, UserRound, Users } from "lucide-react";
 import Admins from "../pages/admins/admins";
 import Announcements from "../pages/announcements/announcements";
 import Collections from "../pages/collections/collections";
@@ -23,6 +23,7 @@ import AddTicket from "../pages/addTicket/addTickets";
 import EditTickets from "../pages/editTickets/editTickets";
 import TicketOrders from "../pages/orderTickets/orderTickets";
 import Profile from "../pages/profile/profile";
+import Notifications from "../pages/notifications/Notifications";
 
 export const routes = [
     {
@@ -190,5 +191,12 @@ export const routes = [
         label: "Profil",
         icon: <UserRound />,
         element: <Profile />
+    },
+    {
+        id: 25,
+        path: "/notifications",
+        label: "Bildirishnomalar",
+        icon: <Bell />,
+        element: <Notifications />,
     }
 ]

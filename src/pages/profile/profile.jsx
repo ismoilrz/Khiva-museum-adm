@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import Api from "../../service/api.service"
 import {
   Camera,
@@ -9,8 +10,10 @@ import {
   KeyRound,
   Loader2,
   Mail,
+  Maximize2,
   Trash2,
   User,
+  X,
 } from "lucide-react"
 
 const MAX_AVATAR_MB = 5
@@ -54,7 +57,6 @@ const syncLocalAdmin = (profile) => {
   }
 }
 
-// Xabar holati: "success" xabar ms dan keyin o'zi yo'qoladi, xatolik qoladi
 const useNotice = (ms = SUCCESS_NOTICE_MS) => {
   const [notice, setNotice] = useState(null)
 
@@ -119,6 +121,8 @@ const Profile = () => {
   const fileRef = useRef(null)
   const [avatarBusy, setAvatarBusy] = useState("")
   const [avatarNotice, setAvatarNotice] = useNotice()
+  const [avatarModal, setAvatarModal] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState(false)
 
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
@@ -146,6 +150,7 @@ const Profile = () => {
       setFirstName(p?.firstName || "")
       setLastName(p?.lastName || "")
       syncLocalAdmin(p)
+      window.dispatchEvent(new CustomEvent("profile-updated", { detail: p }))
       setError(null)
     } catch (err) {
       setError(errMsg(err, "Profilni yuklashda xatolik!"))
@@ -157,6 +162,29 @@ const Profile = () => {
   useEffect(() => {
     load()
   }, [])
+
+  const closeAvatarModal = () => {
+    if (avatarBusy) return
+    setAvatarModal(false)
+    setConfirmDelete(false)
+  }
+
+  useEffect(() => {
+    if (!avatarModal) return
+    const onKey = (e) => {
+      if (e.key === "Escape" && !avatarBusy) {
+        setAvatarModal(false)
+        setConfirmDelete(false)
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      document.body.style.overflow = prev
+    }
+  }, [avatarModal, avatarBusy])
 
   if (loading) {
     return (
@@ -186,6 +214,12 @@ const Profile = () => {
     if (!avatarBusy) fileRef.current?.click()
   }
 
+  const openAvatarModal = () => {
+    setAvatarNotice(null)
+    setConfirmDelete(false)
+    setAvatarModal(true)
+  }
+
   const handleAvatarUpload = async (e) => {
     const file = e.target.files?.[0]
     e.target.value = ""
@@ -202,6 +236,7 @@ const Profile = () => {
 
     setAvatarBusy("upload")
     setAvatarNotice(null)
+    setConfirmDelete(false)
     try {
       const fd = new FormData()
       fd.append("file", file)
@@ -221,6 +256,8 @@ const Profile = () => {
     try {
       await Api.delete("/profile/avatar")
       await load()
+      setConfirmDelete(false)
+      setAvatarModal(false)
       setAvatarNotice({ type: "success", text: "Avatar o'chirildi" })
     } catch (err) {
       setAvatarNotice({ type: "error", text: errMsg(err, "Avatarni o'chirishda xatolik!") })
@@ -310,12 +347,14 @@ const Profile = () => {
         <span className="text-[var(--accent)]">❖</span> Mening profilim
       </p>
 
+      <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />
+
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
         <div className={`${panel} sticky top-0 flex flex-col items-center p-6 text-center`}>
           <div className="relative">
             <div
-              onClick={openFilePicker}
-              title="Avatarni almashtirish"
+              onClick={openAvatarModal}
+              title="Rasmni kattalashtirish"
               className="group relative h-32 w-32 cursor-pointer overflow-hidden rounded-full border-2 border-[var(--accent)] bg-[#f7f2eb] dark:bg-[#2c221b]"
             >
               {avatar ? (
@@ -332,22 +371,21 @@ const Profile = () => {
                 </div>
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-full bg-black/45 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <Camera size={22} />
-                  <span className="titleFont text-[11px] font-semibold">O'zgartirish</span>
+                  <Maximize2 size={22} />
+                  <span className="titleFont text-[11px] font-semibold">Ko'rish</span>
                 </div>
               )}
             </div>
 
             <button
               type="button"
-              onClick={openFilePicker}
+              onClick={openAvatarModal}
               disabled={Boolean(avatarBusy)}
-              title="Avatarni almashtirish"
+              title="Avatarni boshqarish"
               className="absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[var(--accent)] text-white shadow transition hover:opacity-90 disabled:opacity-60 dark:border-[#221b16]"
             >
               <Camera size={16} />
             </button>
-            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />
           </div>
 
           <h2 className="titleFont mt-4 text-xl font-bold text-[var(--text)]">{fullName || "—"}</h2>
@@ -359,19 +397,7 @@ const Profile = () => {
             </span>
           )}
 
-          {avatar && (
-            <button
-              type="button"
-              onClick={handleAvatarDelete}
-              disabled={Boolean(avatarBusy)}
-              className="titleFont mt-4 flex items-center gap-2 text-sm font-semibold text-[#e5484d] transition hover:opacity-80 disabled:opacity-50"
-            >
-              {avatarBusy === "delete" ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={15} />}
-              Avatarni o'chirish
-            </button>
-          )}
-
-          {avatarNotice && (
+          {!avatarModal && avatarNotice && (
             <div className="mt-4 w-full text-left">
               <Notice notice={avatarNotice} />
             </div>
@@ -548,6 +574,115 @@ const Profile = () => {
           </div>
         </div>
       </div>
+
+      {avatarModal &&
+        createPortal(
+          <div
+            onClick={closeAvatarModal}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#e0d3c1] bg-white shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] dark:border-[#e59a5c]/20 dark:bg-[#221b16]"
+            >
+              <div className="flex items-center justify-between px-6 pb-3 pt-5">
+                <h3 className="titleFont text-xl font-bold text-[#2b1a0f] dark:text-[#f7ece0]">Profil rasmi</h3>
+                <button
+                  type="button"
+                  onClick={closeAvatarModal}
+                  disabled={Boolean(avatarBusy)}
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#8a6e58] transition hover:bg-[#0001] hover:text-[var(--accent)] disabled:opacity-50 dark:text-[#b09c8a] dark:hover:bg-[#fff1]"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-4 overflow-y-auto px-6 pb-2">
+                <div className="relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-[#efe7db] bg-[#f7f2eb] dark:border-[#e59a5c]/10 dark:bg-[#2c221b]">
+                  {avatar ? (
+                    <img src={avatar} alt="" className="max-h-[60vh] w-full object-contain" />
+                  ) : (
+                    <div className="titleFont flex aspect-square w-full max-w-xs items-center justify-center text-8xl font-bold uppercase text-[var(--accent)]">
+                      {profile.firstName?.[0] || profile.email?.[0] || <User size={96} />}
+                    </div>
+                  )}
+
+                  {avatarBusy && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/45 text-white">
+                      <Loader2 size={36} className="animate-spin" />
+                    </div>
+                  )}
+                </div>
+
+                {avatarNotice && <Notice notice={avatarNotice} />}
+
+                {confirmDelete && (
+                  <p className="textFont text-center text-sm text-[#8a6e58] dark:text-[#b09c8a]">
+                    Rostdan ham avatarni o'chirmoqchimisiz?
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-4 flex gap-3 border-t border-[#efe7db] bg-[#f7f2eb] px-6 py-4 dark:border-[#e59a5c]/10 dark:bg-[#2a2019]">
+                {confirmDelete ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDelete(false)}
+                      disabled={Boolean(avatarBusy)}
+                      className="titleFont flex-1 rounded-xl border border-[#e0d3c1] bg-white py-2.5 text-sm font-semibold text-[#2b1a0f] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50 dark:border-[#e59a5c]/20 dark:bg-[#221b16] dark:text-[#f7ece0]"
+                    >
+                      Bekor qilish
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAvatarDelete}
+                      disabled={Boolean(avatarBusy)}
+                      className="titleFont flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#e5484d] bg-[#e5484d] py-2.5 text-sm font-semibold text-white transition hover:bg-transparent hover:text-[#e5484d] disabled:opacity-70"
+                    >
+                      {avatarBusy === "delete" ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin" /> O'chirilmoqda...
+                        </>
+                      ) : (
+                        <>
+                          <Trash2 size={16} /> O'chirish
+                        </>
+                      )}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={openFilePicker}
+                      disabled={Boolean(avatarBusy)}
+                      className={`${gradBtn} flex-1`}
+                    >
+                      {avatarBusy === "upload" ? (
+                        <Loader2 size={16} className="animate-spin" />
+                      ) : (
+                        <Camera size={16} />
+                      )}
+                      {avatar ? "Almashtirish" : "Rasm yuklash"}
+                    </button>
+                    {avatar && (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDelete(true)}
+                        disabled={Boolean(avatarBusy)}
+                        className="titleFont flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#e5484d] bg-[#e5484d] py-2.5 text-sm font-semibold text-white transition hover:bg-transparent hover:text-[#e5484d] disabled:opacity-70"
+                      >
+                        <Trash2 size={16} /> O'chirish
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   )
 }

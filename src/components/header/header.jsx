@@ -1,9 +1,12 @@
-import { Moon, SunDim } from "lucide-react"
+import { Bell, Moon, SunDim } from "lucide-react"
 import { Link, matchPath, useLocation } from "react-router-dom"
 import { useTheme } from "../../context/themeContext"
 import { routes } from "../../router/routes"
 import { useEffect, useState } from "react"
 import Api from "../../service/api.service"
+import { getSeenAt, isUnread } from "../../utils/notifications"
+
+const POLL_MS = 60000
 
 const readStoredAdmin = () => {
   try {
@@ -26,6 +29,7 @@ const Header = () => {
   const { pathname } = useLocation()
 
   const [profile, setProfile] = useState(readStoredAdmin)
+  const [hasNew, setHasNew] = useState(false)
 
   const currentRoute = routes.find((r) => matchPath({ path: r.path, end: true }, pathname)) || routes[0]
 
@@ -55,6 +59,31 @@ const Header = () => {
     return () => window.removeEventListener("profile-updated", onUpdate)
   }, [])
 
+  useEffect(() => {
+    let cancelled = false
+
+    const check = async () => {
+      try {
+        const res = await Api.get("/admin/contact", { params: { page: 1, limit: 1 } })
+        const latest = res.data?.data?.[0]
+        if (!cancelled) setHasNew(latest ? isUnread(latest, getSeenAt()) : false)
+      } catch {
+        /*  */
+      }
+    }
+
+    check()
+    const timer = setInterval(check, POLL_MS)
+    const onSeen = () => setHasNew(false)
+    window.addEventListener("notifications-seen", onSeen)
+
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+      window.removeEventListener("notifications-seen", onSeen)
+    }
+  }, [])
+
   const fullName = `${profile?.firstName || ""} ${profile?.lastName || ""}`.trim()
   const avatar = getAvatar(profile)
   const initial = (profile?.firstName?.[0] || profile?.email?.[0] || "A").toUpperCase()
@@ -75,6 +104,19 @@ const Header = () => {
         >
           {theme === "dark" ? <SunDim size={20} /> : <Moon size={20} />}
         </button>
+
+        <Link
+          to="/notifications"
+          className="card relative flex h-10 w-10 items-center justify-center rounded-full text-[var(--accent)] transition hover:scale-105"
+        >
+          <Bell size={20} />
+          {hasNew && (
+            <span className="absolute right-2 top-2 flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-70" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#221b16]" />
+            </span>
+          )}
+        </Link>
 
         <Link to={"/profile"} className="card flex items-center gap-3 rounded-full py-1.5 pl-2 pr-5 max-sm:pr-2">
           <div className="arch-frame rounded-full overflow-hidden border border-[var(--accent-2)] h-11 w-11 shrink-0 overflow-hidden">
