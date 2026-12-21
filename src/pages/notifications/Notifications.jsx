@@ -66,7 +66,6 @@ const Notifications = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="textFont flex items-center gap-2 text-lg text-[var(--muted)]">
           <span className="text-[var(--accent)]">❖</span> Kelib tushgan murojaatlar
-          {!loading && !failed && <span className="text-sm">({total})</span>}
         </p>
 
         <div className="flex items-center gap-3">
