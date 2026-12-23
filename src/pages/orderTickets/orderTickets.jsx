@@ -12,7 +12,9 @@ import {
   Loader2,
   Mail,
   Phone,
+  RotateCcw,
   Search,
+  SearchX,
   Ticket,
   Users,
   X,
@@ -320,6 +322,19 @@ const OrderTicket = ({ order, tariff, onOpen }) => {
   )
 }
 
+const EmptyOrders = ({ filtered, onReset }) => {
+  const Icon = filtered ? SearchX : Ticket
+
+  return (
+    <div className="flex flex-col items-center py-16 text-center">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)]/8 text-[var(--accent)]/80">
+        <Icon size={26} />
+      </span>
+      <h3 className="titleFont mt-4 text-lg font-bold text-[var(--muted)]">Buyurtmalar topilmadi</h3>
+    </div>
+  )
+}
+
 const TicketOrders = () => {
   const { showToast } = useToast()
 
@@ -512,7 +527,15 @@ const TicketOrders = () => {
       ) : error ? (
         <p className="textFont py-16 text-center text-[var(--accent)]">{error}</p>
       ) : orders.length === 0 ? (
-        <p className="textFont py-16 text-center text-[var(--muted)]">Buyurtmalar topilmadi</p>
+        <EmptyOrders
+          filtered={Boolean(debouncedSearch) || statusFilter !== "all"}
+          onReset={() => {
+            setSearch("")
+            setDebouncedSearch("")
+            setStatusFilter("all")
+            setPage(1)
+          }}
+        />
       ) : (
         <div className="grid grid-cols-2 items-stretch gap-6 px-1 py-1 max-2xl:grid-cols-1">
           {orders.map((o) => (

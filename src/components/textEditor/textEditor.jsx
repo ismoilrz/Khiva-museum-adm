@@ -28,9 +28,8 @@ const themeCls = [
   "[&_.jodit-wysiwyg]:!border-0 [&_.jodit-wysiwyg]:!px-5 [&_.jodit-wysiwyg]:!py-4 [&_.jodit-wysiwyg]:!text-[#2b1a0f] dark:[&_.jodit-wysiwyg]:!text-[#f7ece0]",
   "[&_.jodit-workplace]:!border-0 [&_.jodit-workplace]:!border-b-0 [&_.jodit-workplace]:!bg-[#fffaf4] dark:[&_.jodit-workplace]:!bg-[#2b221b]",
 
+  // Pastdagi status bar yashirin
   "[&_.jodit-status-bar]:!hidden [&_.jodit-status-bar]:!h-0 [&_.jodit-status-bar]:!border-0",
-  "[&_.jodit-container_.jodit-workplace+.jodit-status-bar]:!hidden",
-  "[&_.jodit-resizer]:!hidden [&_.jodit-workplace+*]:!hidden",
   "[&_.jodit-placeholder]:!text-[#8a6e58]/70 dark:[&_.jodit-placeholder]:!text-[#b09c8a]/60",
   "[&_.jodit-toolbar-button_button:hover]:!text-[var(--accent)]",
 ].join(" ")
@@ -51,13 +50,16 @@ const TextEditor = ({ value = "", onChange, placeholder = "Maqola matnini kiriti
       showWordsCounter: false,
       showXPathInStatusbar: false,
       askBeforePasteHTML: false,
+      // Rasm qo'shish o'chirilgan: matnga rasm tashlash (drag & drop) va joylashtirish (Ctrl+V) ham ishlamaydi
+      disablePlugins: ["drag-and-drop", "drag-and-drop-element", "image", "image-processor", "image-properties", "resizer", "uploader"],
       buttons: [
         "bold", "italic", "underline", "strikethrough", "|",
         "paragraph", "fontsize", "|",
         "ul", "ol", "|",
         "align", "|",
-        "link", "image", "table", "|",
+        "link", "table", "|",
         "undo", "redo", "|",
+        "source",
       ],
     }),
     [placeholder]

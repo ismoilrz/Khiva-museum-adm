@@ -432,9 +432,7 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* 2 ustunda: 1-ustun Yangiliklar, 2-ustun E'lonlar */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* 1-ustun: Yangiliklar */}
         <div className={`${panel} p-6`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

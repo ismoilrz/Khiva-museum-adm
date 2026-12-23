@@ -100,7 +100,7 @@ const Header = () => {
       <div className="flex items-center gap-4">
         <button
           onClick={toggleTheme}
-          className="card flex h-10 w-10 items-center justify-center rounded-full text-[var(--accent)] transition hover:scale-105"
+          className="card flex h-10 w-10 items-center justify-center rounded-full shadow-[2px_2px_10px_#000] text-[var(--accent)] transition hover:scale-105"
         >
           {theme === "dark" ? <SunDim size={20} /> : <Moon size={20} />}
         </button>
@@ -118,8 +118,8 @@ const Header = () => {
           )}
         </Link>
 
-        <Link to={"/profile"} className="card flex items-center gap-3 rounded-full py-1.5 pl-2 pr-5 max-sm:pr-2">
-          <div className="arch-frame rounded-full overflow-hidden border border-[var(--accent-2)] h-11 w-11 shrink-0 overflow-hidden">
+        <Link to={"/profile"} className="card flex items-center gap-3 rounded-full py-1.25 pl-2 pr-5 max-sm:pr-2">
+          <div className="arch-frame rounded-full overflow-hidden border border-[var(--accent-2)] h-10 w-10 shrink-0 overflow-hidden">
             {avatar ? (
               <img className="h-full w-full object-cover" src={avatar} alt="avatar" />
             ) : (
